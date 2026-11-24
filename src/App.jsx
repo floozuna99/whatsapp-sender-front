@@ -6,6 +6,8 @@ import Campaigns from './pages/Campaigns.jsx'
 import Contacts from './pages/Contacts.jsx'
 import Templates from './pages/Templates.jsx'
 import Costs from './pages/Costs.jsx'
+import Users from './pages/Users.jsx'
+import Account from './pages/Account.jsx'
 
 const TABS = [
   ['dashboard', 'Tablero'],
@@ -14,6 +16,8 @@ const TABS = [
   ['templates', 'Plantillas'],
   ['costs', 'Centro de costos'],
 ]
+const ADMIN_TABS = [['users', 'Usuarios']]
+const LAST_TABS = [['account', 'Mi cuenta']]
 
 export default function App() {
   const [session, setSession] = useState(undefined)
@@ -55,7 +59,7 @@ export default function App() {
         <button className="small" onClick={() => supabase.auth.signOut()}>Salir</button>
       </div>
       <nav>
-        {TABS.map(([id, label]) => (
+        {[...TABS, ...(isAdmin ? ADMIN_TABS : []), ...LAST_TABS].map(([id, label]) => (
           <button key={id} className={tab === id ? 'on' : ''} onClick={() => { setTab(id); setOpenCampaign(null) }}>{label}</button>
         ))}
       </nav>
@@ -69,6 +73,8 @@ export default function App() {
             {tab === 'contacts' && <Contacts ctx={ctx} />}
             {tab === 'templates' && <Templates ctx={ctx} />}
             {tab === 'costs' && <Costs ctx={ctx} />}
+            {tab === 'users' && isAdmin && <Users ctx={ctx} myId={session.user.id} />}
+            {tab === 'account' && <Account session={session} ctx={ctx} />}
           </>
         )}
       </main>

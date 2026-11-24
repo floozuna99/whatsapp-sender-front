@@ -8,6 +8,7 @@ Front en React + Vite. Se conecta al proyecto de Supabase `whatsapp-sender`. **N
 - Campañas: crear (archivo o contactos del área), enviar con confirmación, ver el estado de cada mensaje
 - Contactos: importar .xlsx/.csv con registro del consentimiento
 - Plantillas aprobadas por Meta (alta solo para administradores)
+- Usuarios (solo administradores) y Mi cuenta (cambio de contraseña)
 - Centro de costos por área, con tarifas editables
 
 ## Desplegar en Vercel
@@ -21,6 +22,10 @@ Front en React + Vite. Se conecta al proyecto de Supabase `whatsapp-sender`. **N
 Alternativa sin GitHub: desde esta carpeta, `npx vercel` (pide iniciar sesión) y después `npx vercel --prod`.
 
 ## Crear usuarios
+Una vez que existe el primer administrador, el resto se gestiona desde la pestaña **Usuarios** de la app (crear, editar rol y área, desactivar, cambiar contraseña, eliminar). Cada persona puede cambiar su contraseña en **Mi cuenta**.
+
+El primer administrador se crea a mano:
+
 1. Supabase → **Authentication → Users → Add user** (correo y contraseña).
 2. Asignale un rol y un área en el **SQL Editor**:
 

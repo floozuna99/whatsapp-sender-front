@@ -8,6 +8,7 @@ import Templates from './pages/Templates.jsx'
 import Costs from './pages/Costs.jsx'
 import Users from './pages/Users.jsx'
 import Account from './pages/Account.jsx'
+import ResetPassword from './pages/ResetPassword.jsx'
 
 const TABS = [
   ['dashboard', 'Tablero'],
@@ -25,11 +26,15 @@ export default function App() {
   const [areas, setAreas] = useState([])
   const [tab, setTab] = useState('dashboard')
   const [openCampaign, setOpenCampaign] = useState(null)
+  const [recovery, setRecovery] = useState(false)
 
   useEffect(() => {
     if (!configOk) return
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true)
+      setSession(s)
+    })
     return () => sub.subscription.unsubscribe()
   }, [])
 
@@ -43,6 +48,7 @@ export default function App() {
   if (!configOk) return <main><div className="msg err">Faltan las variables VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY (ver README).</div></main>
   if (session === undefined) return <main className="muted">Cargando…</main>
   if (!session) return <Login />
+  if (recovery) return <ResetPassword onDone={() => setRecovery(false)} />
 
   const isAdmin = profile?.role === 'admin'
   const areaName = areas.find((a) => a.id === profile?.area_id)?.nombre

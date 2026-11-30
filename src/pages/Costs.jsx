@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase.js'
 import { CATEGORIAS, fmtInt, fmtUsd } from '../lib.js'
+import Simulator from './Simulator.jsx'
 
 export default function Costs({ ctx }) {
   const [rows, setRows] = useState([])
@@ -61,6 +62,8 @@ export default function Costs({ ctx }) {
           </table>
         )}
       </div>
+
+      <Simulator rates={rates} areas={ctx.areas} />
 
       <div className="card scroll">
         <h3>Tarifas por mensaje</h3>

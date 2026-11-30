@@ -41,6 +41,12 @@ select id, 'Nombre Apellido', 'area', 'cobranzas' from auth.users where email = 
 
 Un usuario sin fila en `profiles` entra pero no ve datos.
 
+## Recuperar contraseña
+En la pantalla de ingreso, **Olvidé mi contraseña** envía un enlace por correo. Para que funcione, en Supabase → **Authentication → URL Configuration** agregá la dirección del sitio en Vercel (por ejemplo `https://tu-sitio.vercel.app`) como **Redirect URL**. Para uso real conviene configurar un servidor de correo propio (SMTP) en Authentication, porque el que trae Supabase por defecto tiene un límite muy bajo de envíos.
+
+## Simulador de costos
+En **Centro de costos** hay una calculadora (cantidad de mensajes × tarifa del tipo de envío, por país y centro de costos). Lee las tarifas vigentes de la tabla `rate_card`, así que al editar las tarifas el simulador se actualiza solo.
+
 ## Desarrollo local
 ```
 cp .env.example .env
